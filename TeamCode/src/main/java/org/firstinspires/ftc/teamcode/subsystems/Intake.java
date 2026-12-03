@@ -13,16 +13,16 @@ public class Intake {
     private CRServo leftIntakeServo;
     private CRServo rightIntakeServo;
     private DcMotor intakeMotor;
-    private ElapsedTime timer;
+    private ElapsedTime timer = new ElapsedTime();
 
-    public Command intake(double timeSec) {
+    public Command intake(double timeSec, boolean keepOn) {
         return Command.build()
                 .setStart(() -> {
                     setPower(1.0);
                     timer.reset();
                 })
-                .setDone(() -> timer.milliseconds() < timeSec * 1000)
-                .setEnd(endCondition -> setPower(0.0));
+                .setDone(() -> timer.milliseconds() >= timeSec * 1000)
+                .setEnd(endCondition -> { if (!keepOn) setPower(0.0); });
     }
 
     public void init(HardwareMap hardwareMap) {

@@ -14,7 +14,7 @@ public class Launcher {
 
     private DcMotorEx launcherMotor;
 
-    public final int INITIAL_TARGET_VELOCITY = 1220;
+    public final int INITIAL_TARGET_VELOCITY = 1190;
     public int TARGET_VELOCITY = INITIAL_TARGET_VELOCITY;
     public final int MIN_VELOCITY = 30;
     //50 velocity is 107 rpm
@@ -26,8 +26,11 @@ public class Launcher {
         return Command.build()
                 .setStart(() -> { spinUp(); shootTimer.reset(); })
                 .setExecute(this::shoot)
-                .setDone(() -> shootTimer.seconds() <= timeSec)
-                .setEnd(endCondition -> spinDown());
+                .setDone(() -> shootTimer.seconds() >= timeSec)
+                .setEnd(endCondition -> {
+                    spinDown();
+                    stopFeeder();
+                });
     }
 
     public void init(HardwareMap hardwareMap) {

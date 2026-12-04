@@ -27,20 +27,15 @@ public class Tuff extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(82.75, 130.75, 90);
 
-    private final Pose moveToPickup = poseFactory.of(130.75, 130.75, 0);
-    private final Pose moveToPickupSegment1Start = poseFactory.of(130.75, 130.75, 90);
-    private final Pose moveToPickupSegment1End = poseFactory.of(130.75, 130.75, 0);
-    private final Pose moveToPickupSegment2Start = poseFactory.of(130.75, 130.75, 0);
-    private final Pose moveToPickupSegment2End = poseFactory.of(130.75, 130.75, 0);
-    private final Pose moveBackToHiveStart = poseFactory.of(130.75, 130.75, 270);
-    private final Pose moveBackToHive = poseFactory.of(82.75, 130.75, 90);
-    private final Pose moveBackToHiveControl1 = poseFactory.of(127.75, 97.75, 0);
-    private final Pose moveBackToHiveControl2 = poseFactory.of(94.75, 97.75, 0);
-    private final Pose moveToLZStart = poseFactory.of(82.75, 130.75, 90);
-    private final Pose moveToLZ = poseFactory.of(130.75, 34.75, 0);
-    private final Pose moveToLZControl1 = poseFactory.of(130.75, 100.75, 0);
+    private final Pose start = poseFactory.of(82, 130, 90);
+    private final Pose path1 = poseFactory.of(82, 127, 90);
+    private final Pose point2Start = poseFactory.of(82, 127, 90);
+    private final Pose point2 = poseFactory.of(130, 127, 45);
+    private final Pose point3 = poseFactory.of(132, 129, 90);
+    private final Pose moveToLZStart = poseFactory.of(82, 130, 90);
+    private final Pose moveToLZ = poseFactory.of(125, 40, 180);
+    private final Pose moveToLZControl1 = poseFactory.of(130, 100, 0);
 
     private Launcher launcher = new Launcher();
     private Intake intake = new Intake();
@@ -48,10 +43,13 @@ public class Tuff extends LinearOpMode {
     // Autonomous routine
     public Command autoRoutine() {
         return sequential(
-                launcher.shootCommand(10.0),
+                launcher.shootCommand(5.0),
+                follow(follower, moveForward()),
+                intake.intake(0, true),
                 follow(follower, moveToPickup()),
-                intake.intake(1.3, true),
+                follow(follower, moveMeow()),
                 follow(follower, moveBackToHive()),
+                intake.intake(0, false),
                 launcher.shootCommand(4.0),
                 follow(follower, moveToLZ())
         );
@@ -89,17 +87,21 @@ public class Tuff extends LinearOpMode {
     }
 
 
+    public Path moveForward() {
+        return Paths.line(start, path1).linear(start, path1);
+    }
+
     public Path moveToPickup() {
-        return Paths.line(start, moveToPickup)
-                .heading(Interpolator.piecewise().until(0.1888, Interpolator.linear(moveToPickupSegment1Start, moveToPickupSegment1End)).until(1, Interpolator.linear(moveToPickupSegment2Start, moveToPickupSegment2End)))
-                .with(Constants.foresightConfig.maxPathSpeed.at(0.25));
+        return Paths.line(point2Start, point2).linear(point2Start, point2);
+    }
+
+    public Path moveMeow() {
+        return Paths.line(point2, point3).linear(point2, point3);
     }
 
     public Path moveBackToHive() {
-        return Paths.curve(moveBackToHiveStart, moveBackToHiveControl1, moveBackToHiveControl2, moveBackToHive).linear(moveBackToHiveStart, moveBackToHive)
-                .with(Constants.foresightConfig.maxPathSpeed.at(1.0));
+        return Paths.line(point3, start).constant(start);
     }
-
     public Path moveToLZ() {
         return Paths.curve(moveToLZStart, moveToLZControl1, moveToLZ).linear(moveToLZStart, moveToLZ);
     }

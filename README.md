@@ -3,7 +3,8 @@
 -disable unused autos
 -add teleop selection to autos
 -add path termination timeout to autos
--fix and test flower auto
+-fix and test flower auto (delay, paths)
+-make simple flower side auto
 
 
 

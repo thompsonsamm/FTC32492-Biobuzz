@@ -64,6 +64,11 @@ public class teleop_ extends OpMode {
         }else {
             launcher.stopFeeder();
         }
+        if (gamepad1.left_trigger>.1) {
+            intake.setPower(1);
+        } else if (gamepad1.left_bumper) {
+            intake.setPower(-1);
+        }
         if (gamepad2.left_trigger>.1) {
             intake.setPower(1);
         } else if (gamepad2.left_bumper) {

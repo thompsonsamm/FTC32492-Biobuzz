@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.autos;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.groups.Groups.repeat;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.api.Paths;
@@ -13,30 +14,40 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
+import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 
-@Autonomous(name = "LeftSideFlower", group = "Autonomous")
+@Autonomous(name = "LeftSideFlower", group = "Autonomous", preselectTeleOp = "")
 public class LeftSideFlower extends LinearOpMode {
     private Follower follower;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(82.75, 7.75, 270);
-    private final Pose waitBefore = poseFactory.of(82.75, 7.75, 270);
-    private final Pose moveStrafe = poseFactory.of(94.75, 7.75, 180);
-    private final Pose moveToLZ = poseFactory.of(133.75, 34.75, -145.3048);
+    private final Pose waitBefore = poseFactory.of(82.75, 9.75, 300);
+    private final Pose moveStrafe = poseFactory.of(92.75, 9.25, 300);
+    private final Pose moveStrafe2 = poseFactory.of(95.75, 9.25, 300);
+    private final Pose moveToLZ = poseFactory.of(133.75, 34.75, 180);
 
     private Intake intake = new Intake();
+    private Launcher launcher = new Launcher();
 
     // Autonomous routine
     public Command autoRoutine() {
+
         return sequential(
+                launcher.shootCommand(5.0),
                 follow(follower, waitBefore()),
                 follow(follower, moveStrafe()),
-                intake.intake(7, true),
-
+                intake.intake(0, true),
+                repeat(sequential(
+                        follow(follower, moveWiggle()),
+                        follow(follower, moveWiggleBack())
+                        ), 5
+                ),
                 follow(follower, moveToLZ())
         );
     }
@@ -47,9 +58,14 @@ public class LeftSideFlower extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
-
+        intake.init(hardwareMap);
+        launcher.init(hardwareMap);
         waitForStart();
         schedule(autoRoutine());
+//
+//        ElapsedTime timer = new ElapsedTime();
+//        timer.reset();
+//        while (timer.seconds() <= 10 && opModeIsActive());
 
         while (opModeIsActive()) {
             follower.update();
@@ -73,10 +89,18 @@ public class LeftSideFlower extends LinearOpMode {
     }
 
     public Path moveStrafe() {
-        return Paths.line(waitBefore, moveStrafe).reverseTangent();
+        return Paths.line(waitBefore, moveStrafe).linear(waitBefore, moveStrafe);
+    }
+
+    public Path moveWiggle() {
+        return Paths.line(moveStrafe, moveStrafe2).linear(moveStrafe, moveStrafe2);
+    }
+
+    public Path moveWiggleBack() {
+        return Paths.line(moveStrafe2, moveStrafe).linear(moveStrafe2, moveStrafe);
     }
 
     public Path moveToLZ() {
-        return Paths.line(moveStrafe, moveToLZ).reverseTangent();
+        return Paths.line(moveStrafe2, moveToLZ).linear(moveStrafe, moveToLZ);
     }
 }

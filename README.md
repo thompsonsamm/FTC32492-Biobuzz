@@ -1,3 +1,12 @@
+## TO-DO
+-disable unused teleops
+-disable unused autos
+-add teleop selection to autos
+-add path termination timeout to autos
+-fix and test flower auto
+
+
+
 ## NOTICE
 
 This repository contains the public FTC SDK for the BIOBUZZ (2026-2027) competition season.

@@ -11,6 +11,7 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 
 import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -51,7 +52,8 @@ public class Tuff extends LinearOpMode {
                 follow(follower, moveBackToHive()),
                 intake.intake(0, false),
                 launcher.shootCommand(4.0),
-                follow(follower, moveToLZ())
+                follow(follower, moveToLZ()),
+                hold(follower)
         );
     }
 

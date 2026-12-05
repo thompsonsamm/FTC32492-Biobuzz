@@ -129,3 +129,4 @@ Note: Some names start with "Team" and others start with "team".  This is intent
 5)  Add:    include ':Team0417' to the "/settings.gradle" file.
     
 6)  Open up Android Studio and clean out any old files by using the menu to "Build/Clean Project""
+testing testing 1234567890

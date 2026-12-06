@@ -50,8 +50,7 @@ public class Tuff extends LinearOpMode {
                 launcher.shootCommand(5.0),
                 follow(follower, moveForward()),
                 intake.intake(0, true),
-                follow(follower, moveToPickup())
-                        .setDone(() -> timer.seconds() >= 5),
+                follow(follower, moveToPickup()),
                 follow(follower, moveMeow()),
                 follow(follower, moveBackToHive()),
                 intake.intake(0, false),

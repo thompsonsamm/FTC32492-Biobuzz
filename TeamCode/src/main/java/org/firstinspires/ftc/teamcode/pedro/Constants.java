@@ -62,6 +62,8 @@ public class Constants {
                c.maxAchievableStrafeVelocity.set(52.62494487062048);
                c.naturalForwardDeceleration.set(29.166485494639264);
                c.naturalStrafeDeceleration.set(53.61481214235504);
+
+               c.timeoutConstraint.set(5000.0);
            }
    );
 

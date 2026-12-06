@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 
-@Autonomous(name = "LeftSideFlower", group = "Autonomous", preselectTeleOp = "")
+@Autonomous(name = "LeftSideFlower", group = "Autonomous", preselectTeleOp = "teleop1")
 public class LeftSideFlower extends LinearOpMode {
     private Follower follower;
 

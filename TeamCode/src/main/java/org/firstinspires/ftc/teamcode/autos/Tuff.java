@@ -21,7 +21,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Launcher;
 
-@Autonomous(name = "Tuff", group = "Autonomous")
+@Autonomous(name = "Tuff", group = "Autonomous", preselectTeleOp = "teleop1")
 public class Tuff extends LinearOpMode {
 
     private Follower follower;

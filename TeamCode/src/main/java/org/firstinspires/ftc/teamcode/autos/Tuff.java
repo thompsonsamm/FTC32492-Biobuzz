@@ -9,6 +9,7 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static com.pedropathing.ivy.pedro.PedroCommands.hold;
@@ -16,6 +17,7 @@ import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
@@ -43,11 +45,13 @@ public class Tuff extends LinearOpMode {
 
     // Autonomous routine
     public Command autoRoutine() {
+        ElapsedTime timer = new ElapsedTime();
         return sequential(
                 launcher.shootCommand(5.0),
                 follow(follower, moveForward()),
                 intake.intake(0, true),
-                follow(follower, moveToPickup()),
+                follow(follower, moveToPickup())
+                        .setDone(() -> timer.seconds() >= 5),
                 follow(follower, moveMeow()),
                 follow(follower, moveBackToHive()),
                 intake.intake(0, false),

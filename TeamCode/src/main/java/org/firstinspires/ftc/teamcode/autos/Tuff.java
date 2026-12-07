@@ -9,6 +9,7 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.groups.Groups.deadline;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -47,16 +48,21 @@ public class Tuff extends LinearOpMode {
     public Command autoRoutine() {
         ElapsedTime timer = new ElapsedTime();
         return sequential(
-                launcher.shootCommand(5.0),
-                follow(follower, moveForward()),
+                launcher.shootCommand(7.0),
+                follow(follower, moveForward()).setDone(() -> timer.seconds() >= 5),
                 intake.intake(0, true),
-                follow(follower, moveToPickup()),
-                follow(follower, moveMeow()),
-                follow(follower, moveBackToHive()),
+                instant(timer::reset),
+                follow(follower, moveToPickup())
+                        .setDone(() -> timer.seconds() >= 5),
+                instant(timer::reset),
+                follow(follower, moveMeow())
+                        .setDone(() -> timer.seconds() >= 5),
+                instant(timer::reset),
+                follow(follower, moveBackToHive()).setDone(() -> timer.seconds() >= 5),
                 intake.intake(0, false),
                 launcher.shootCommand(4.0),
-                follow(follower, moveToLZ()),
-                hold(follower)
+                follow(follower, moveToLZ())
+//                hold(follower)
         );
     }
 

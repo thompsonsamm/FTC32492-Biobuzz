@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.autos;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.repeat;
 import static com.pedropathing.ivy.groups.Groups.sequential;
@@ -15,6 +16,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
@@ -28,18 +30,19 @@ public class FlowerNoPickup extends LinearOpMode {
 
     private final Pose start = poseFactory.of(82.75, 7.75, 270);
     private final Pose waitBefore = poseFactory.of(82.75, 9.75, 300);
-    private final Pose moveToLZ = poseFactory.of(133.75, 34.75, 180);
+    private final Pose moveToLZ = poseFactory.of(124, 24, 180);
 
     private Intake intake = new Intake();
     private Launcher launcher = new Launcher();
 
     // Autonomous routine
     public Command autoRoutine() {
-
+        ElapsedTime timer = new ElapsedTime();
         return sequential(
                 waitMs(15_000.0),
-                launcher.shootCommand(5.0),
-                follow(follower, waitBefore()),
+                launcher.shootCommand(7.0),
+                instant(timer::reset),
+                follow(follower, waitBefore()).setDone(() -> timer.seconds() >= 2),
                 follow(follower, moveToLZ())
         );
     }

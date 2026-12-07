@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.autos;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.groups.Groups.repeat;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
@@ -30,16 +31,17 @@ public class LeftSideFlower extends LinearOpMode {
     private final Pose waitBefore = poseFactory.of(82.75, 9.75, 300);
     private final Pose moveStrafe = poseFactory.of(92.75, 9.25, 300);
     private final Pose moveStrafe2 = poseFactory.of(95.75, 9.25, 300);
-    private final Pose moveToLZ = poseFactory.of(133.75, 34.75, 180);
+    private final Pose moveToLZ = poseFactory.of(124, 24, 180);
 
     private Intake intake = new Intake();
     private Launcher launcher = new Launcher();
 
     // Autonomous routine
     public Command autoRoutine() {
-
+        ElapsedTime timer = new ElapsedTime();
         return sequential(
-                launcher.shootCommand(5.0),
+                waitMs(10_000.0),
+                launcher.shootCommand(7.0),
                 follow(follower, waitBefore()),
                 follow(follower, moveStrafe()),
                 intake.intake(0, true),

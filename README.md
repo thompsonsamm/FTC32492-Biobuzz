@@ -1,12 +1,5 @@
-## TO-DO
--disable unused teleops
--disable unused autos
--add teleop selection to autos
--add path termination timeout to autos
--fix and test flower auto (delay, paths)
--make simple flower side auto
-
-
+## Hammerheads FTC32492 Biobuzz code
+Forked from FTC Robot Controller
 
 ## NOTICE
 

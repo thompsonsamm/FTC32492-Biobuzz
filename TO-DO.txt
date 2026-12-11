@@ -1,0 +1,18 @@
+General Organization and Documentation Tasks
+  - Add appropriate telemetry to auto and teleop opmodes (may want a dedicated telemetry class)
+  - Sort opmodes and classes into folders and sub-folders as required
+  - Add comments to code for documentation
+  - Add opmode grouping as required
+
+Autonomous Tasks
+  - Create complete list of all autonomous modes we may want
+  - Create dedicated points class to store common points
+  - Implement parallel logic for things like shooting and intaking, use path or progress to trigger actions
+  - Implement timeouts properly on path completions to ensure we move to next step
+  - Look into Camera use
+
+Teleop Tasks
+  - Review teleop driving code and look for improvements
+  - Look into camera use
+  - Look into pinpoint/pedropathing use to improve certain actions
+  - Review telemetry outputs
